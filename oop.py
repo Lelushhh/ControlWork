@@ -1,3 +1,4 @@
+# 1. Инкапсуляция
 class Person:
     def __init__(self):
         self.__age = None
@@ -17,8 +18,7 @@ if __name__ == "__main__":
     print(p.get_age())
 
 
-
-
+# 2. Наследование
 class Animal:
     def __init__(self, name):
         self.name = name
@@ -42,9 +42,40 @@ cat = Cat("Kitty")
 
 print(dog.name, dog.speak())
 print(cat.name, cat.speak())
+
+
+
+
+# === 3. Полиморфизм ===
+
+class Vehicle:
+    def move(self):
+        return "Vehicle is moving"
+
+
+class Car(Vehicle):
+    def move(self):
+        return "Car is driving"
+
+
+class Bicycle(Vehicle):
+    def move(self):
+        return "Bicycle is pedaling"
+
+
+def move(vehicle):
+    return vehicle.move()
+
+car = Car()
+bike = Bicycle()
+
+print(move(car))
 print(move(bike))
 
 
+
+
+# 4. Абстракция
 from abc import ABC, abstractmethod
 import math
 
@@ -65,7 +96,7 @@ class Rectangle(Shape):
         return self.width * self.height
 
 
-# Класс Circle
+
 class Circle(Shape):
     def __init__(self, radius):
         self.radius = radius
